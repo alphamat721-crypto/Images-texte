@@ -73,12 +73,13 @@ jobs:
       # Secours : les APK sont d'abord déposés dans l'exécution elle-même (Actions › exécution › « Artifacts »),
       # pour pouvoir les télécharger même si GitHub est en panne au moment de créer la Release.
       - name: Déposer les APK dans l'exécution (secours)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.zip.outputs.nom }}_v${{ steps.zip.outputs.version }}_APK
           path: sortie/*.apk
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
           compression-level: 0
 
       # Les branches d'essai compilent seulement ; la publication se fait depuis main.
